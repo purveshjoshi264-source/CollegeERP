@@ -38,7 +38,7 @@
                 <a class="nav-link text-capitalize">{{ request.user.student.name }}</a>
             </li>
             <li class="nav-item">
-                <a class="nav-link" href="#" data-toggle="modal" data-target="#logoutModal">Logout</a>
+                <a class="nav-link" href="logout.html" data-toggle="modal" data-target="#logoutModal">Logout</a>
             </li>
           </ul>
         </div>
@@ -124,8 +124,11 @@
           </div>
           <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
           <div class="modal-footer">
-            <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-            <a class="btn btn-primary" href="/accounts/logout">Logout</a>
+            <button class="btn btn-danger" type="button" data-dismiss="modal">Cancel</button>
+            <form action="/accounts/logout/" method="post" style="display:inline;">
+  {% csrf_token %}
+  <button type="submit" class="btn btn-link text-white">Logout</button>
+</form>
           </div>
         </div>
       </div>
